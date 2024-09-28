@@ -1,10 +1,10 @@
-# Thermal Parser
+This crate parses ESC/POS commands from binary data. It's designed purely as a parser without rendering capabilities.
 
-This component parses ESC/POS commands from binary data. It's designed purely as a parser without rendering capabilities.
+This crate can also parse the human readable thermal format. See Thermal File format page
 
 ```rust
 
-//See the resrouces/test folder for sample binary files
+//See the resources/test folder for sample binary files
 let bytes = std::fs::read("./thermal_test.bin".to_string()).unwrap();
 
 //Create a context to store changes in text and graphic styles
