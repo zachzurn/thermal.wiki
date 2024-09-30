@@ -9,6 +9,31 @@ To add support for a code page, you need to create a file for it in the `decode`
 - The first number (`1`) represents the command number for the code page.
 - `cp1234` is the code page name.
 
+You will need to fill in each Unicode character for the codepage. There are 128 characters to be filled in. 
+
+Here is an example if the code for the PC851 Greek codepage and with the reference image: https://download4.epson.biz/sec_pubs/pos/reference_en/charcode/page_11.html
+
+Each row of 16 characters should match the row of 16 characters in the reference image. Non visible characters can use the \u{0000} unicode code format.
+
+One approach to get a page together quick is to paste the code below into chat gpt and then find a code table reference (in text) and feed that to Chat GPT and have it generate the code table source. After that you can visually verify that the characters match up and then send a pull request.
+
+```
+#[rustfmt::skip]
+pub static TABLE: (&str, &[&'static str; 128]) = (
+    "PC851: Greek",
+    &[
+        "Ç", "ü", "é", "â", "ä", "à", "Ά", "ç", "ê", "ë", "è", "ï", "î", "Έ", "Ä", "Ή",
+        "Ί", "", "Ό", "ô", "ö", "Ύ", "û", "ù", "Ώ", "Ö", "Ü", "ά", "£", "έ", "ή", "ί",
+        "ϊ", "ΐ", "ό", "ύ", "Α", "Β", "Γ", "Δ", "Ε", "Ζ", "Η", "½", "Θ", "Ι", "«", "»",
+        "░", "▒", "▓", "│", "┤", "Κ", "Λ", "Μ", "Ν", "╣", "║", "╗", "╝", "Ξ", "Ο", "┐",
+        "└", "┴", "┬", "├", "─", "┼", "Π", "Ρ", "╚", "╔", "╩", "╦", "╠", "═", "╬", "Σ",
+        "Τ", "Υ", "Φ", "Χ", "Ψ", "Ω", "α", "β", "γ", "┘", "┌", "█", "▄", "δ", "ε", "▀",
+        "ζ", "η", "θ", "ι", "κ", "λ", "μ", "ν", "ξ", "ο", "π", "ρ", "σ", "ς", "τ", "´",
+        "\u{00AD}", "±", "υ", "φ", "χ", "§", "ψ", "¸", "°", "¨", "ω", "ϋ", "ΰ", "ώ", "■", "\u{00A0}",
+    ],
+);
+```
+
 ### Code Pages Status
 
 Below is the list of code pages that still need to be implemented:
