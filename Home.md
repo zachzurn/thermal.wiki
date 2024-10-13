@@ -18,47 +18,39 @@ ESC "@"
 
 3. Run the code to render the image
 
-```
-    //A: Pick a destination for your image
-    let dest = format!(
-        "{}/{}/{}/{}",
-        env!("CARGO_MANIFEST_DIR"),
-        "resources",
-        "out",
-        "hello_world"
-    );
+```rust
+// Read string from thermal file
+let text = read_to_string("hello_world.thermal");
 
-    let source = format!(
-        "{}/{}/{}/{}",
-        env!("CARGO_MANIFEST_DIR"),
-        "resources",
-        "test",
-        "hello_world.thermal"
-    );
+//Parse into esc/pos commands
+let bytes = parse_str( & text);
 
-    //B: Parse the thermal file and convert it to binary
-    let text = std::fs::read_to_string(source).unwrap();
-    let bytes = parse_str(&text)
+//Render to html
+let renders = ImageRenderer::render(bytes);
 
-    //C: If you want to work with a binary file, skip B: and uncomment the next line
-    // let bytes = std::fs::read(source).unwrap()
+// renders.output may contain multiple renders
+// For this example we grab the first.
+//
+// Write the image to a file.
+// Error handling is left out for brevity
+if let Some(render) = renders.output.first() {
+    save_image( & render.bytes, render.width, render.height, "hello_world.png");
+}
 
-    //D: Create the image renderer, or use HtmlRenderer
-    let mut image_renderer = ImageRenderer::new(out);
+// Error handling is left out for brevity
+// png crate required for this example
+fn save_image(bytes: &Vec<u8>, width: u32, height: u32, out_path: String) {
+    let path = Path::new(&out_path);
+    let file = File::create(path).unwrap();
+    let ref mut writer = BufWriter::new(file);
+    let mut encoder = png::Encoder::new(writer, width, height);
 
-    //E: Create a context instance to hold the current graphic/style state
-    let mut context = Context::new();
+    encoder.set_color(png::ColorType::Grayscale);
+    encoder.set_depth(BitDepth::Eight);
 
-    // Create a clojure to tell the renderer to handle parsed commands
-    let on_new_command = move |cmd: Command| {
-        image_renderer.process_command(&mut context, &cmd);
-    };
-
-    //Create the parser
-    let mut command_parser = thermal_parser::new_esc_pos_parser(Box::from(on_new_command));
-
-    //Parse the bytes, which will render out the image 
-    command_parser.parse_bytes(&bytes);
+    let mut writer = encoder.write_header().unwrap();
+    writer.write_image_data(bytes).unwrap();
+}
 ```
 
 ### Thermal Parser
