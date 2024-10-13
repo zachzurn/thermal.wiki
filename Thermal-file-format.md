@@ -61,4 +61,4 @@ Example of using some constants. This line would print `TM-Hxx` tab ` 6.00` newl
 
 ## Examples
 
-For more extensive examples, look at the resources folder. Files with the .thermal extension will have a lot of examples to learn from.
+For more extensive examples, look at the `sample_files/in` directory. Files with the .thermal extension will have a lot of examples to learn from.
