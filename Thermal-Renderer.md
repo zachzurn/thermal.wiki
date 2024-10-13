@@ -1,34 +1,36 @@
 The renderer supports image and HTML outputs, including barcodes, QR codes, and text formatting. It's built with a focus on customization, allowing for the implementation of additional rendering features.
 
 ```rust
+// Read string from thermal file
+let text = read_to_string("hello_world.thermal");
 
-//See the resources/test folder for sample binary files
-let bytes = std::fs::read("./thermal_test.bin".to_string()).unwrap();
+//Parse into esc/pos commands
+let bytes = parse_str( & text);
 
-//Create a context to store changes in text and graphic styles
-let mut context = Context::new();
+//Render to html
+let renders = ImageRenderer::render(bytes);
 
-//Create the image renderer with a folder that you want to same images to
-let mut image_renderer = ImageRenderer::new("./rendered_images".to_string());
+// renders.output may contain multiple renders
+// For this example we grab the first.
+//
+// Write the image to a file.
+// Error handling is left out for brevity
+if let Some(render) = renders.output.first() {
+    save_image( & render.bytes, render.width, render.height, "hello_world.png");
+}
 
-//Create a closure to handle parsed commands
-let on_new_command = move |cmd: Command| {
-    //Pass the commands through to the renderer
-    image_renderer.process_command(&mut context, &cmd);
-};
+// Error handling is left out for brevity
+// png crate required for this example
+fn save_image(bytes: &Vec<u8>, width: u32, height: u32, out_path: String) {
+    let path = Path::new(&out_path);
+    let file = File::create(path).unwrap();
+    let ref mut writer = BufWriter::new(file);
+    let mut encoder = png::Encoder::new(writer, width, height);
 
-//Create a new parser with the esc/pos command set
-let mut command_parser = thermal_parser::new_esc_pos_parser(Box::from(on_new_command));
+    encoder.set_color(png::ColorType::Grayscale);
+    encoder.set_depth(BitDepth::Eight);
 
-//Parse the bytes (Commands will be sent to the closure above)
-command_parser.parse_bytes(&bytes);
-
+    let mut writer = encoder.write_header().unwrap();
+    writer.write_image_data(bytes).unwrap();
+}
 ```
-
-### Here are some sample receipts that were rendered using the image renderer
-
-<img src="readme/example_1.png" width="324">
-
-<img src="readme/example_2.png" width="324">
-
-<img src="readme/example_3.png" width="324">
