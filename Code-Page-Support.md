@@ -17,7 +17,7 @@ Each row of 16 characters should match the row of 16 characters in the reference
 
 One approach to get a page together quick is to paste the code below into chat gpt and then find a code table reference (in text) and feed that to Chat GPT and have it generate the code table source. After that you can visually verify that the characters match up and then send a pull request.
 
-```
+```rust
 #[rustfmt::skip]
 pub static TABLE: (&str, &[&'static str; 128]) = (
     "PC851: Greek",
