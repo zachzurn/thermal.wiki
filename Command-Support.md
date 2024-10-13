@@ -17,7 +17,7 @@
 | DLE DC4 (fn=7)    | Transmit specified status in real time                                                                 | Miscellaneous    |      |
 | DLE DC4 (fn=8)    | Clear buffer(s)                                                                                        | Miscellaneous    |      |
 | CAN               | Cancel print data in Page mode                                                                         | Character        | ✅    |
-| ESC FF            | Print data in Page mode                                                                                | Print            |      |
+| ESC FF            | Print data in Page mode                                                                                | Print            | ✅    |
 | ESC SP            | Set right-side character spacing                                                                       | Character        |      |
 | ESC !             | Select print mode(s)                                                                                   | Character        | ✅    |
 | ESC $             | Set absolute print position                                                                            | Print Position   | ✅    |
@@ -37,20 +37,20 @@
 | ESC =             | Select peripheral device                                                                               | Miscellaneous    |      |
 | ESC ?             | Cancel user-defined characters                                                                         | Character        |      |
 | ESC @             | Initialize printer                                                                                     | Miscellaneous    | ✅    |
-| ESC D             | Set horizontal tab positions                                                                           | Print Position   |      |
+| ESC D             | Set horizontal tab positions                                                                           | Print Position   | ✅   |
 | ESC E             | Turn emphasized mode on/off                                                                            | Character        | ✅    |
 | ESC G             | Turn double-strike mode on/off                                                                         | Character        | ✅    |
 | ESC J             | Print and feed paper                                                                                   | Print            | ✅    |
 | ESC K             | Print and reverse feed                                                                                 | Print            | ✅    |
-| ESC L             | Select Page mode                                                                                       | Miscellaneous    |      |
+| ESC L             | Select Page mode                                                                                       | Miscellaneous    | ✅   |
 | ESC M             | Select character font                                                                                  | Character        | ✅    |
-| ESC R             | Select an international character set                                                                  | Character        |      |
-| ESC S             | Select Standard mode                                                                                   | Miscellaneous    |      |
-| ESC T             | Select print direction in Page mode                                                                    | Print Position   |      |
+| ESC R             | Select an international character set                                                                  | Character        | ✅   |
+| ESC S             | Select Standard mode                                                                                   | Miscellaneous    | ✅   |
+| ESC T             | Select print direction in Page mode                                                                    | Print Position   | ✅   |
 | ESC U             | Turn unidirectional print mode on/off                                                                  | Mech. Control    |      |
 | ESC V             | Turn 90° clockwise rotation mode on/off                                                                | Character        |      |
-| ESC W             | Set print area in Page mode                                                                            | Print Position   |      |
-| ESC \             | Set relative print position                                                                            | Print Position   |      |
+| ESC W             | Set print area in Page mode                                                                            | Print Position   | ✅   |
+| ESC \             | Set relative print position                                                                            | Print Position   | ✅   |
 | ESC a             | Select justification                                                                                   | Print Position   | ✅    |
 | ESC c 3           | Select paper sensor(s) to output paper-end signals                                                     | Paper Sensor     |      |
 | ESC c 4           | Select paper sensor(s) to stop printing                                                                | Paper Sensor     |      |
