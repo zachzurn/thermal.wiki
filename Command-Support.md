@@ -167,12 +167,12 @@
 | GS ( M            | Save the setting values from the work area into the storage area                                       | Bit Image        |      |
 | GS ( M            | Load the setting values stored in the storage area to the work area                                    | Customize        |      |
 | GS ( M            | Select the setting values loaded to the work area after the initialization process                     | Customize        |      |
-| GS ( N            | Select character effects                                                                               | Customize        |      |
-| GS ( N            | Select character color                                                                                 | Customize        |      |
-| GS ( N            | Select background color                                                                                | Character        |      |
-| GS ( N            | Turn shading mode on/off                                                                               | Character        |      |
-| GS ( P            | Page mode control                                                                                      | Character        |      |
-| GS ( P            | Set the printable area in Page mode                                                                    | Character        |      |
+| GS ( N            | Select character effects                                                                               | Customize        | ✅   |
+| GS ( N            | Select character color                                                                                 | Customize        | ✅    |
+| GS ( N            | Select background color                                                                                | Character        | ✅    |
+| GS ( N            | Turn shading mode on/off                                                                               | Character        | ✅    |
+| GS ( P            | Page mode control                                                                                      | Character        | ✅    |
+| GS ( P            | Set the printable area in Page mode                                                                    | Character        | ✅    |
 | GS ( Q            | Commands for drawing graphics                                                                          | Miscellaneous    |      |
 | GS ( Q            | Draw line                                                                                              | Miscellaneous    |      |
 | GS ( Q            | Draw rectangle                                                                                         | Miscellaneous    |      |
