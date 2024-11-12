@@ -26,7 +26,7 @@ let text = read_to_string("hello_world.thermal");
 let bytes = parse_str( & text);
 
 //Render to html
-let renders = ImageRenderer::render(bytes);
+let renders = ImageRenderer::render(bytes, None);
 
 // renders.output may contain multiple renders
 // For this example we grab the first.
@@ -45,7 +45,7 @@ fn save_image(bytes: &Vec<u8>, width: u32, height: u32, out_path: String) {
     let ref mut writer = BufWriter::new(file);
     let mut encoder = png::Encoder::new(writer, width, height);
 
-    encoder.set_color(png::ColorType::Grayscale);
+    encoder.set_color(png::ColorType::Rgb);
     encoder.set_depth(BitDepth::Eight);
 
     let mut writer = encoder.write_header().unwrap();
